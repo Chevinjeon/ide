@@ -51,7 +51,7 @@ dependencies {
         exclude("org.jetbrains.kotlinx", "kotlinx-coroutines-core-jvm")
         exclude("org.jetbrains.kotlinx", "kotlinx-coroutines-bom")
     }
-    implementation("io.github.jan-tennert.supabase:auth-kt:3.2.0-beta-2") {
+    implementation("io.github.jan-tennert.supabase:auth-kt:3.3.0-beta-1") {
         // HACK ALERT: We are forced to remove transitive dependencies on kotlinx.coroutines
         // see https://plugins.jetbrains.com/docs/intellij/using-kotlin.html#coroutinesLibraries
         // This is very annoying and causes all @Services to fail with "missing constructor" (unhelpful error)
