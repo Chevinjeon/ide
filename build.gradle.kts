@@ -63,14 +63,14 @@ dependencies {
         exclude("io.ktor", "ktor-client-core")
         exclude("io.ktor", "ktor-client-core-jvm")
     }
-    implementation("io.github.jan-tennert.supabase:realtime-kt:3.1.4") {
+    implementation("io.github.jan-tennert.supabase:realtime-kt:3.2.6") {
         exclude("org.jetbrains.kotlinx", "kotlinx-coroutines-core")
         exclude("org.jetbrains.kotlinx", "kotlinx-coroutines-core-jvm")
         exclude("org.jetbrains.kotlinx", "kotlinx-coroutines-bom")
         exclude("io.ktor", "ktor-client-core")
         exclude("io.ktor", "ktor-client-core-jvm")
     }
-    implementation("io.github.jan-tennert.supabase:postgrest-kt:3.1.4") {
+    implementation("io.github.jan-tennert.supabase:postgrest-kt:3.2.6") {
         exclude("org.jetbrains.kotlinx", "kotlinx-coroutines-core")
         exclude("org.jetbrains.kotlinx", "kotlinx-coroutines-core-jvm")
         exclude("org.jetbrains.kotlinx", "kotlinx-coroutines-bom")
