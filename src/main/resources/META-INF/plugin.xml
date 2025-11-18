@@ -1,0 +1,47 @@
+<idea-plugin>
+    <id>com.github.firebender.composepreviewcapture</id>
+    <name>Compose Preview Capture</name>
+    <vendor>Firebender</vendor>
+
+    <depends>com.intellij.modules.json</depends>
+    <depends>com.intellij.modules.platform</depends>
+    <depends optional="true" config-file="java.xml">com.intellij.modules.java</depends>
+    <depends optional="true" config-file="kotlin.xml">org.jetbrains.kotlin</depends>
+    <depends optional="true" config-file="gradle.xml">org.jetbrains.plugins.gradle</depends>
+    <depends optional="true" config-file="android.xml">org.jetbrains.android</depends>
+    <depends optional="true" config-file="android-design.xml">com.android.tools.design</depends>
+
+    <depends>org.jetbrains.plugins.terminal</depends>
+    <depends optional="true" config-file="git4idea.xml">Git4Idea</depends>
+
+    <extensions defaultExtensionNs="org.jetbrains.kotlin">
+        <supportsKotlinPluginMode supportsK2="true" />
+    </extensions>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <postStartupActivity
+            implementation="com.github.firebender.androidstudiocopilot.ProjectStartupActivity" />
+
+        <notificationGroup id="ComposePreviewCapture" displayType="BALLOON" isLogByDefault="true"/>
+    </extensions>
+
+    <actions>
+        <action
+            id="com.github.firebender.androidstudiocopilot.CapturePreviewAction"
+            class="com.github.firebender.androidstudiocopilot.actions.CapturePreviewAction"
+            text="Capture Compose Preview for AI"
+            description="Capture images from @Preview annotated Compose functions and send to AI agent. Requires Android Studio with Android plugin loaded.">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <keyboard-shortcut first-keystroke="control alt P" keymap="$default"/>
+        </action>
+
+        <group id="ComposePreviewCapture.ToolsMenu"
+               text="_Compose Preview Capture"
+               description="Compose Preview Capture plugin actions">
+            <reference ref="com.github.firebender.androidstudiocopilot.CapturePreviewAction"/>
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </group>
+    </actions>
+
+    <projectListeners></projectListeners>
+</idea-plugin>

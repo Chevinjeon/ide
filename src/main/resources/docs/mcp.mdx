@@ -1,0 +1,101 @@
+---
+title: 'MCP (Model Context Protocol)'
+description: 'Configure Model Control Protocol (MCP) settings'
+---
+
+MCP allows you to give Firebender Agent your own tools to answer your queries (e.g. brave web search). You can configure MCP settings in your `firebender.json` file.
+
+#### Using MCP in Firebender
+<div className="relative aspect-video">
+  <iframe
+    src="https://www.loom.com/embed/4d4f5018719141169bc77d5b869faf34?sid=c090d20f-df94-4bb0-8fb8-fb0fc79aff6c&speed=1.2"
+    frameBorder="0"
+    allowFullScreen
+    className="absolute top-0 left-0 w-full h-full"
+  />
+</div>
+
+#### Example: MCP Configuration
+
+In `$projectRoot/firebender.json`:
+
+<CodeGroup>
+```json stdio
+{
+  "mcpServers": {
+    "brave-search": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-brave-search"
+      ],
+      "env": {
+        "BRAVE_API_KEY": "YOUR_API_KEY"
+      }
+    },
+    "weather": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@h1deya/mcp-server-weather"
+      ]
+    }
+  }
+}
+```
+
+```json remote
+{
+  "mcpServers": {
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_PAT>"
+      }
+    }
+  }
+}
+```
+</CodeGroup>
+
+#### MCP Panel
+
+To access the MCP panel:
+
+1. Click the options button in the chat window
+2. Select "Plugin Settings"
+
+<img src="/images/plugin_settings.png" alt="Plugin Settings menu showing Firebender Settings options" />
+
+3. Under "Firebender Settings", navigate to the "MCP" section
+
+<img src="/images/mcp_panel.png" alt="MCP panel showing configured servers and options" />
+
+In the MCP panel, you can:
+- View all configured MCP servers
+- View MCP errors
+- Enable or disable specific tools
+- Enable or disable entire MCP servers
+
+#### Troubleshooting Errors
+
+Errors will show up directly in the MCP panel when there are issues with your MCP server configuration. You can also open the MCP log file using the "Open MCP Log" button for more detailed error information.
+
+<img src="/images/mcp_error.png" alt="MCP panel showing an error message" />
+
+#### Common Errors
+
+**Cannot run program `npx` (or other commands)**
+- This error occurs when the specified command is not installed or not available in your system PATH
+- Make sure the required command is properly installed on your system
+- Verify the command works by testing it in your terminal first
+
+**Tips:**
+- Before configuring an MCP server, test that the command works in your terminal first
+
+<img src="/images/android_studio_terminal.png" alt="Android Studio terminal showing command execution" />
+
+- Ensure all required dependencies for the MCP server are installed
+- Check that the command is accessible from your system PATH
+
+

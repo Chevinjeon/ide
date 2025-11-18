@@ -1,0 +1,244 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "rules": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "A single rule string"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "filePathMatches": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "description": "Single pattern to match file paths"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "List of patterns to match file paths"
+                  }
+                ]
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "List of rule strings"
+              },
+              "rulesPaths": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "description": "Single path to a rules file"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "List of paths to rules files"
+                  }
+                ]
+              }
+            },
+            "allOf": [
+              {
+                "anyOf": [
+                  {
+                    "required": [
+                      "rules"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "rulesPaths"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ignore": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Patterns to ignore files"
+    },
+    "mcpServers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "env": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "headers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "command"
+            ]
+          },
+          {
+            "required": [
+              "url"
+            ]
+          }
+        ]
+      }
+    },
+    "mcpEnvFile": {
+      "type": "string",
+      "description": "Path to MCP environment file"
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of the command as it appears in the UI"
+          },
+          "path": {
+            "type": "string",
+            "description": "Path to the command file. Supports ~ expansion for home directory, absolute paths, and relative paths (relative to project root for project config, ~/.firebender for personal config)"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "enum": [
+                  "claude-sonnet-4-20250514",
+                  "gpt-5",
+                  "qwen-3-coder-480b",
+                  "gpt-4.1",
+                  "claude-3.5-sonnet",
+                  "gemini-2.5-pro",
+                  "o3",
+                  "o3-mini",
+                  "o3-pro",
+                  "grok-4",
+                  "deepseekv3",
+                  "deepseekr1",
+                  "quick",
+                  "default",
+                  "fast"
+                ]
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "examples": [
+              "claude-sonnet-4-20250514",
+              "gpt-5",
+              "qwen-3-coder-480b",
+              "gpt-4.1",
+              "claude-3.5-sonnet",
+              "gemini-2.5-pro",
+              "o3",
+              "o3-mini",
+              "o3-pro",
+              "grok-4",
+              "deepseekv3",
+              "deepseekr1",
+              "quick",
+              "default",
+              "fast"
+            ],
+            "description": "OPTIONAL: Preferred model identifier or name for this command. If omitted, no model will be sent for this command."
+          },
+          "mode": {
+            "enum": [
+              "auto",
+              "read",
+              "write",
+              "composer"
+            ],
+            "description": "OPTIONAL: Preferred mode for this command (auto, read, write, composer). If omitted, no mode will be sent for this command."
+          }
+        },
+        "required": [
+          "name",
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Array of custom commands with explicit names and file paths"
+    },
+    "backgroundAgent": {
+      "type": "object",
+      "properties": {
+        "install": {
+          "type": "string",
+          "description": "The install command to run when the background agent is started."
+        },
+        "copyFiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of files/globs to copy to the background agent directory. Supports absolute paths, paths relative to project root, and glob patterns like *.json or src/**/*.kt"
+        },
+        "start": {
+          "type": "string",
+          "description": "The start command to run to start the background agent after installation."
+        },
+        "worktreeWarmupCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "default": 1,
+          "description": "Number of worktrees to keep warm/ready for background agents. Valid range is 1-10."
+        },
+        "worktreesDirectory": {
+          "type": "string",
+          "description": "Directory where background agent worktrees will be created. Supports ~ expansion for home directory, absolute paths, and relative paths. Defaults to ~/.firebender/worktrees if not specified. The directory must exist or be creatable with write permissions."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration for background agent environment setup"
+    },
+    "useCursorRules": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether to read and apply rules from .cursor/rules directories. Set to false to only use rules from firebender.json configurations."
+    }
+  }
+}

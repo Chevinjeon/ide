@@ -1,0 +1,33 @@
+---
+description:
+globs: 
+alwaysApply: true
+---
+
+## SSL Certificate Management for HTTP Clients
+
+When creating any HTTP client in this IntelliJ plugin project, you MUST ensure SSL certificates are properly recognized and trusted. This is critical for the plugin to work correctly in enterprise environments with custom SSL certificates.
+
+### Required SSL Configuration
+
+- **Always use SSL trust configuration**: For any HTTP client (OkHttpClient, Retrofit, etc.), configure it to use IntelliJ's CertificateManager for SSL certificate recognition
+- **Use HttpClientUtils**: Prefer using the existing `HttpClientUtils.createOkHttpClientWithSslTrust()` utility method when creating OkHttpClient instances
+- **Third-party clients**: When using third-party libraries that create their own HTTP clients (like Supabase Auth, Firebase, etc.), ensure they are configured to respect IntelliJ's SSL certificate settings
+- **CertificateManager pattern**: Follow the pattern of using `CertificateManager.getInstance().sslContext.socketFactory` and `CertificateManager.getInstance().trustManager` for SSL configuration
+
+### Implementation Guidelines
+
+```kotlin
+// Preferred approach - use utility
+val client = HttpClientUtils.createOkHttpClientWithSslTrust()
+
+// If creating custom client, include SSL trust
+val customClient = OkHttpClient.Builder()
+    .sslSocketFactory(
+        CertificateManager.getInstance().sslContext.socketFactory,
+        CertificateManager.getInstance().trustManager
+    )
+    .build()
+```
+
+Never create HTTP clients without SSL certificate configuration, as this will cause connection failures in environments with custom certificates.

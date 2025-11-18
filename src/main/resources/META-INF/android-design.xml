@@ -1,0 +1,11 @@
+<idea-plugin>
+    <!-- Actions for Compose Preview capture -->
+    <actions>
+        <action id="Firebender.CaptureComposePreview"
+            class="com.github.firebender.androidstudiocopilot.actions.CapturePreviewAction"
+            text="Capture Compose Preview for AI"
+            description="Capture Jetpack Compose preview images for AI processing">
+            <add-to-group group-id="EditorPopupMenu" anchor="last" />
+        </action>
+    </actions>
+</idea-plugin>

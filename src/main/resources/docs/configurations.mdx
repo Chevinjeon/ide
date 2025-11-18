@@ -1,0 +1,95 @@
+---
+title: 'Project vs Personal Config'
+description: 'Learn about project and personal configuration options in Firebender'
+---
+
+Firebender can be configured at both the project and personal levels. This flexibility allows you to define project-specific settings while maintaining your personal preferences across all projects.
+
+<div style={{ display: 'flex', flexDirection: 'row', gap: '24px', flexWrap: 'nowrap' }}>
+  <div style={{ flex: '1', padding: '16px 20px', border: '1px solid #374151', borderRadius: '12px', backgroundColor: '#000000' }}>
+    <img src="/images/folder.svg" width="48" height="48" alt="Project icon" style={{ margin: '0', marginBottom: '12px', filter: 'brightness(0) invert(1)' }} />
+    <h3 style={{ fontSize: '1.25rem', fontWeight: '600', marginTop: '0', marginBottom: '8px', color: '#f9fafb' }}>Project Rules</h3>
+    <p style={{ margin: '8px 0 12px 0', color: '#d1d5db' }}>Stored in your project's root directory, version-controlled and scoped to your project.</p>
+    <div style={{ fontSize: '0.875rem', color: '#9ca3af' }}>
+      Location: <code>$projectRoot/firebender.json</code>
+    </div>
+  </div>
+
+  <div style={{ flex: '1', padding: '16px 20px', border: '1px solid #374151', borderRadius: '12px', backgroundColor: '#000000' }}>
+    <img src="/images/person.svg" width="48" height="48" alt="Person icon" style={{ margin: '0', marginBottom: '12px', filter: 'brightness(0) invert(1)' }} />
+    <h3 style={{ fontSize: '1.25rem', fontWeight: '600', marginTop: '0', marginBottom: '8px', color: '#f9fafb' }}>Personal Rules</h3>
+    <p style={{ margin: '8px 0 12px 0', color: '#d1d5db' }}>Stored in your home directory, accessed through your IDE settings and scoped to all projects.</p>
+    <div style={{ fontSize: '0.875rem', color: '#9ca3af' }}>
+      Location: <code>~/.firebender/firebender.json</code>
+    </div>
+  </div>
+</div>
+
+When both configurations exist, rules, ignore patterns, and MCP server configurations from both files are appended together. For the `mcpEnvFile` setting specifically, the project configuration takes precedence.
+
+## Accessing Configurations
+
+### Project Configuration
+Create or edit `firebender.json` in your project root directory using any text editor.
+
+### Personal Configuration
+You can access your personal configuration through [Firebender Settings](/settings/general-settings):
+
+<ol>
+<li>Go to [Firebender Settings](/settings/general-settings)</li>
+<li>Click the "Open Personal Rules File" button</li>
+</ol>
+
+<div style={{ margin: '-15px 0 -5px 0' }}>
+<img src="/images/personal-rules.png" alt="Personal Rules section with Open Personal Rules File button" width="400" />
+</div>
+
+<ol start="3">
+<li>If the file doesn't exist, it will be created with default template content</li>
+</ol>
+
+## Configuration Structure
+
+Both configuration files use the same JSON structure and support the same fields:
+
+```json
+{
+  "rules": [
+    "string rule",
+    {
+      "filePathMatches": "glob/pattern",
+      "rules": ["rule1", "rule2"]
+    }
+  ],
+  "ignore": [
+    "glob/pattern1",
+    "glob/pattern2"
+  ],
+  "mcpServers": {
+    "serverName": {
+      "command": "executable",
+      "args": ["arg1", "arg2"],
+      "env": {"KEY": "VALUE"}
+    }
+  },
+  "mcpEnvFile": "path/to/env/file"
+}
+```
+
+## Path Resolution
+
+When specifying paths in your configuration (such as in `rulesPaths` or `mcpEnvFile`), Firebender resolves relative paths based on the location of the corresponding configuration file:
+
+- **Project configuration**: Relative paths are resolved from your project's root directory
+- **Personal configuration**: Relative paths are resolved from the `~/.firebender` directory
+
+This allows you to reference files relative to their appropriate context, whether in your project or in your personal configuration directory.
+
+## How Configurations Are Merged
+
+When both project and personal configurations exist, Firebender merges them using these rules:
+
+1. **Rules**: All rules from both files are collected and applied
+2. **Ignore patterns**: All patterns from both files are combined
+3. **MCP servers**: Server configurations from both files are appended together
+4. **mcpEnvFile**: The project configuration takes precedence for this setting

@@ -1,0 +1,46 @@
+name: Sync Changelog to Docs
+
+on:
+  push:
+    branches:
+      - main
+      - dev-changelog-sync
+    paths:
+      - 'CHANGELOG.md'
+
+jobs:
+  sync-changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source repository
+        uses: actions/checkout@v3
+        with:
+          path: source-repo
+
+      - name: Checkout docs repository
+        uses: actions/checkout@v3
+        with:
+          repository: firebenders/docs
+          path: docs-repo
+          token: ${{ secrets.DOCS_REPO_PAT }}
+
+      - name: Convert changelog to MDX
+        run: |
+          node source-repo/scripts/convert-changelog-to-mdx.js source-repo/CHANGELOG.md source-repo/changelog.mdx
+
+      - name: Copy converted changelog
+        run: |
+          cp source-repo/changelog.mdx docs-repo/about/changelog.mdx
+
+      - name: Set up Git in docs repository
+        run: |
+          cd docs-repo
+          git config user.name "Kevin Tang"
+          git config user.email "kevin26428@gmail.com"
+
+      - name: Commit and push changes
+        run: |
+          cd docs-repo
+          git add about/changelog.mdx
+          git commit -m "Update changelog from ${{ github.repository_owner }}/${{ github.event.repository.name }}@${{ github.sha }}" || echo "No changes to commit"
+          git push

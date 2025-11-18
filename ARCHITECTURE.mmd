@@ -1,0 +1,68 @@
+%% Compose Preview Capture Plugin - Main Architecture Diagram
+%% This is a comprehensive view of the plugin architecture
+
+graph TB
+    subgraph "User Interface"
+        User[👤 User]
+        Menu[Right-Click Menu]
+        Action[CapturePreviewAction]
+    end
+    
+    subgraph "Service Layer"
+        Service[ComposePreviewService<br/>📦 Project Service]
+        Capture[ComposePreviewCapture<br/>🔧 Core Engine]
+    end
+    
+    subgraph "Capture Strategies"
+        S1[Strategy 1<br/>🔍 Preview API<br/>via Reflection]
+        S2[Strategy 2<br/>📸 Screenshot<br/>Visible Panel]
+        S3[Strategy 3<br/>🎨 Enhanced<br/>Placeholder]
+    end
+    
+    subgraph "Data Processing"
+        PSI[PSI Traversal<br/>Find @Preview]
+        Extract[Extract Parameters<br/>widthDp, heightDp, etc.]
+        Render[Render/Capture<br/>Image Generation]
+        Encode[Base64 Encoding<br/>for AI]
+    end
+    
+    subgraph "External Systems"
+        AndroidStudio[Android Studio<br/>Preview APIs]
+        AIService[🤖 Firebender<br/>AI Agent]
+        FileSystem[💾 File System<br/>/tmp/compose-previews]
+    end
+    
+    User -->|Right-click| Menu
+    Menu -->|Select Action| Action
+    Action -->|Get Service| Service
+    Service -->|Create| Capture
+    
+    Capture -->|Find| PSI
+    PSI -->|Extract| Extract
+    Extract -->|Render| Render
+    
+    Render -->|Try| S1
+    Render -->|Try| S2
+    Render -->|Try| S3
+    
+    S1 -.->|Reflection| AndroidStudio
+    S2 -.->|Screenshot| AndroidStudio
+    S3 -->|Fallback| Render
+    
+    Render -->|Images| Encode
+    Encode -->|Base64| AIService
+    Render -->|Save| FileSystem
+    
+    Service -->|Send| AIService
+    Service -->|Save| FileSystem
+    
+    style User fill:#e1f5ff
+    style Action fill:#e1f5ff
+    style Service fill:#fff4e1
+    style Capture fill:#ffe1f5
+    style S1 fill:#90EE90
+    style S2 fill:#FFD700
+    style S3 fill:#FFB6C1
+    style AIService fill:#ffe1e1
+    style AndroidStudio fill:#e1ffe1
+

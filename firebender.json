@@ -1,0 +1,60 @@
+{
+  "rules": [
+    "I'm working on a coding assistant plugin, Firebender, for Android Studio",
+    "You're an expert in the intellij plugin sdk",
+    "Use `println()` to log instead of android's `Log`",
+    "Prefer JBUI, UIUtils, and intellij plugin sdk components (e.g. `JBPanel` instead of `JPanel`)",
+    "Our custom swing components: Use `FLabel` instead of `JBLabel`, `FTextArea` over `JBTextArea`, `PlaceholderTextField` for single-line text inputs, and `Button` over `JButton`",
+    "Use `@SerializedName` for data/retrofit classes because plugin is obfuscated",
+    "Never use runBlocking {}, use cs.launch() from `@Service ExampleService(cs: CoroutineScope)` instead, or assume it will be provided",
+    "Avoid companion objects if possible, and use Services to hold project-wide or application-wide state.",
+    "Ignore deprecation lint errors, or marked for removal errors - its unnecessary for plugin sdk and doesn't actually cause issues.",
+    "All Supabase realtime database types (data classes with @Serializable) must be placed in the luigi/ folder to avoid obfuscation issues with Zelix KlassMaster. Obfuscation breaks Kotlin serialization even with @SerialName annotations.",
+    "Use `project.guessProjectDirSafe()` instead of `project.basePath` or `project.guessProjectDir()` (import com.github.firebender.androidstudiocopilot.util.guessProjectDirSafe)",
+    "Always use `Disposer.dispose(disposable)` over `disposable.dispose()` because `Disposer.dispose()` will remove the whole tree.",
+    "Dont extend Disposable class UNLESS you have something to dispose of in the dispose function (e.g. a coroutine). If you do extend Disposable ENSURE that when the object is created, it is REGISTERED via Disposer.register(parent, object).",
+    "Use `ApplicationManager.getApplication().invokeLater {}` instead of `SwingUtilities.invokeLater {}` for EDT operations",
+    {
+      "filePathMatches": "*Test.kt",
+      "rules": [
+        "Use junit",
+        "runBlocking {} is okay in tests because they don't support coroutines"
+      ]
+    }
+  ],
+  "ignore": [
+    ".intellijPlatform",
+    ".gradle"
+  ],
+  "mcpServers": {
+    "slack": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-slack"
+      ],
+      "env": {}
+    }
+  },
+  "mcpEnvFile": "~/.env",
+  "commands": [
+    {
+      "name": "write changelog",
+      "path": "commands/writeChangelog.md",
+      "mode": "write"
+    },
+    {
+      "name": "review diff",
+      "path": "commands/reviewDiff.md",
+      "mode": "read"
+    },
+    {
+      "name": "create tool",
+      "path": "commands/createTool.md"
+    }
+  ],
+  "backgroundAgent": {
+    "worktreeWarmupCount": 2,
+    "worktreesDirectory": "~/.firebender/worktrees-configured"
+  }
+}

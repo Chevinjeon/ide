@@ -1,0 +1,12 @@
+@Composable
+@Preview
+fun DrawerPreview() {
+    JetchatTheme {
+        Surface {
+            Column {
+                JetchatDrawer({}, {})
+            }
+        }
+    }
+}
+hello world

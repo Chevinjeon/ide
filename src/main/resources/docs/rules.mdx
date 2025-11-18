@@ -1,0 +1,113 @@
+---
+title: 'Rules for AI'
+description: 'Make Firebender follow your coding standards'
+---
+
+<iframe class="w-full aspect-video rounded-md" src="https://www.loom.com/embed/68560f9282b546659ec2fdde64047303?sid=b4147b15-37f0-4b35-a91f-82cf2c11ba8d" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+
+Rules help Firebender understand how to write high quality code. Add rules to the `rules` array in `firebender.json` to specify guidelines.
+
+<Tip>Rules apply to **all** features of Firebender such as autocomplete, chat, and inline AI changes</Tip>
+
+<Info>
+  Firebender supports both project-specific rules and personal rules that apply across all projects.
+  See [Configuration Files](/context/configurations) for details on setting up personal rules.
+</Info>
+
+To setup rules, you need to create a json file at the project root `firebender.json`.
+
+#### General Rules Example: Food delivery app
+
+In `$projectRoot/firebender.json`:
+
+```json firebender.json
+{
+  "rules": [
+    "Project is a food delivery app (Doordash)",
+    "Never use runBlocking",
+    "Don't hardcode dpi",
+    "Use `@SerializedName` for data/retrofit classes because code gets obfuscated",
+    "Follow Material Design 3 guidelines and components",
+    "Use Kotlin coroutines and Flow for asynchronous operations",
+  ]
+}
+```
+
+#### Situational Rules Example: Test files
+
+<iframe class="w-full aspect-video rounded-md" src="https://www.loom.com/embed/914a724ef53c49938e28e65ecd779168?sid=fdbada80-0886-41d1-91bf-d3c15ec52e66" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+
+Here's an example situational rule:
+
+```json firebender.json
+{
+  "rules": [
+    "Project is a food delivery app (Doordash)",
+    {
+      "filePathMatches": ["*Kotest.kt"],
+      "rules": [
+        "Use Kotest framework/BDD for tests"
+      ]
+    }
+  ]
+}
+```
+
+If you modify the file `ProfileViewModelKotest.kt`, AI will follow the rule `Use Kotest framework/BDD for tests`. If you modify `MainActivity.kt`, AI will not be provided the irrelevant rule.
+
+<Tip>`filePathMatches` follows the same regex notation as typical line in `.gitignore`.</Tip>
+
+#### Full file rules
+
+For complex or extensive rules, you can use external markdown files instead of embedding all rules in `firebender.json`. This solves several problems:
+- JSON has limitations for long strings
+- Projects often already have documentation (like `README.md` or `ARCHITECTURE.md`) that can be reused
+- Keeps rules organized and easier to maintain
+
+```json firebender.json
+{
+  "rules": [
+    "Use Kotlin for all new code",
+    {
+      "filePathMatches": "**/*.kt",
+      "rulesPaths": "docs/architecture.md"
+    }
+  ]
+}
+```
+
+With a corresponding `docs/architecture.md` file:
+
+```markdown docs/architecture.md
+# Android Architecture Guidelines
+
+## UI Layer
+- Use Jetpack Compose for new UI components
+- Follow Material Design 3 guidelines
+- Implement unidirectional data flow with ViewModels
+
+## Data Layer
+- Use Room for local database storage
+- Implement Repository pattern for data access
+- Use Retrofit for network operations
+```
+
+Firebender will include both inline rules and rules from the referenced external files when processing matching files.
+
+#### Reading Errors
+
+Rules will use the latest file saved immediately. If there are parsing errors it will tell you which fields were incorrect:
+
+![Unable to parse firebender.json feedback](/images/json-error.png)
+
+In this case, `rules[0].filePathMatches` is supposed to be a `string` and not an `array`.
+
+For a complete reference of the rules syntax including advanced patterns and configuration options, see the [Rules Syntax Documentation](/context/syntax#rules).
+
+## Support for `.cursor/rules`
+
+Firebender has preview support for `.cursor/rules` project rules files. This allows you to use existing Cursor project configurations with Firebender.
+
+<Warning>
+  This is a preview feature. Only `alwaysApply` and `globs` MDC headers are currently supported for attaching rules.
+</Warning>
