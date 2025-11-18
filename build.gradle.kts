@@ -45,7 +45,7 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp-sse:4.9.3") // Add this line for EventSource support
     implementation("org.json:json:20210307")
     implementation("io.github.java-diff-utils:java-diff-utils:4.12")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
     implementation("io.modelcontextprotocol:kotlin-sdk:0.6.0") {
         exclude("org.jetbrains.kotlinx", "kotlinx-coroutines-core")
         exclude("org.jetbrains.kotlinx", "kotlinx-coroutines-core-jvm")
